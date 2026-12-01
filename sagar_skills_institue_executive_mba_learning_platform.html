@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar_Skills_Institue | Premier Business School & Executive Education Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display for Executive Editorial Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        alabaster: {
+                            50: '#FAF9F6',
+                            100: '#F5F4F0',
+                            200: '#EAE8E1',
+                        },
+                        oxford: {
+                            950: '#07101E',
+                            900: '#0B192C',
+                            800: '#13294B',
+                            700: '#1D3B68',
+                        },
+                        brass: {
+                            50: '#FBF7EE',
+                            100: '#F4EAD5',
+                            300: '#D4B475',
+                            400: '#C59E52',
+                            500: '#B48A3E',
+                            600: '#9A732C',
+                            700: '#7C5B21',
+                        },
+                        forest: {
+                            50: '#F1F7F5',
+                            100: '#DCECE7',
+                            700: '#1E4D40',
+                            800: '#163A30',
+                        },
+                        charcoal: '#1A202C',
+                        pewter: '#52606D',
+                        stone: '#E2E0D8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for polished executive look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F4F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D0CEC4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9A732C;
+        }
+        /* Hide scrollbar on horizontal filter pills while retaining scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle Architectural Grid Pattern for Hero */
+        .architectural-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-alabaster-50 text-charcoal font-sans antialiased selection:bg-brass-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== NAVIGATION HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-oxford-900/95 backdrop-blur-md border-b border-oxford-800 text-alabaster-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brass-400 to-brass-600 flex items-center justify-center text-oxford-950 font-serif font-bold text-xl shadow-sm border border-brass-300/40 group-hover:scale-105 transition-transform">
+                        S
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-white">Sagar_<span class="text-brass-400">Skills_Institue</span></span>
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-slate-400 font-medium -mt-0.5">Executive Education</span>
+                    </div>
+                </a>
+
+                <!-- Specializations Dropdown Trigger (Desktop) -->
+                <div class="relative hidden lg:block group">
+                    <button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#00F5D4] hover:bg-[#33FFE3] border border-[#00F5D4] text-sm font-bold text-oxford-950 shadow-[0_0_16px_rgba(0,245,212,0.35)] hover:shadow-[0_0_24px_rgba(0,245,212,0.65)] transition-all">
+                        <i class="fa-solid fa-layer-group text-oxford-950 text-xs"></i>
+                        <span>Specializations</span>
+                        <i class="fa-solid fa-chevron-down text-[11px] text-oxford-900 group-hover:rotate-180 transition-transform duration-200"></i>
+                    </button>
+                    <!-- Mega Dropdown -->
+                    <div class="absolute left-0 mt-2 w-[640px] rounded-xl bg-white text-charcoal shadow-2xl border border-stone p-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="flex items-center justify-between border-b border-alabaster-200 pb-3 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-pewter">11 Accredited MBA Concentrations</span>
+                            <button onclick="selectSpecialization('All')" class="text-xs font-semibold text-brass-600 hover:text-brass-700">View Full Catalog →</button>
+                        </div>
+                        <div id="nav-specializations-grid" class="grid grid-cols-2 gap-2">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-md hidden sm:block">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input 
+                            type="text" 
+                            id="header-search-input"
+                            placeholder="Search Valuation, Case Studies, Consulting, Supply Chain..." 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-oxford-950/70 border border-slate-700/80 text-sm text-alabaster-50 placeholder-slate-400 focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-all"
+                        >
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Actions: Career Track & My Learning -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <a href="#career-recommender" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-brass-300 hover:bg-oxford-800/70 transition-colors">
+                        <i class="fa-solid fa-compass text-brass-400 text-xs"></i>
+                        <span>Career Tracks</span>
+                    </a>
+
+                    <button onclick="toggleDashboardDrawer(true)" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-brass-500 hover:bg-brass-400 text-oxford-950 font-semibold text-sm shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                        <span id="enrolled-badge-count" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-md bg-oxford-950 text-brass-300">
+                            2
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 sm:hidden">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input 
+                        type="text" 
+                        id="mobile-search-input"
+                        placeholder="Search MBA courses, case studies, skills..." 
+                        class="w-full pl-10 pr-4 py-2 rounded-lg bg-oxford-950/70 border border-slate-700/80 text-sm text-alabaster-50 placeholder-slate-400 focus:outline-none focus:border-brass-400"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-oxford-900 architectural-grid text-alabaster-50 overflow-hidden border-b border-oxford-800">
+        <!-- Subtle Institutional Ambient Glow -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-brass-500/10 blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-oxford-700/30 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Executive Pitch -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-oxford-800/90 border border-brass-500/40 text-brass-300 text-xs font-semibold tracking-[0.14em] uppercase">
+                        <i class="fa-solid fa-award text-brass-400"></i>
+                        <span>Executive MBA & Business School Curriculum</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.12] tracking-tight text-white">
+                        Master the Rigor of Top <span class="text-brass-400 italic font-semibold">Global B-Schools</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed font-normal">
+                        Accelerate your leadership trajectory with Ivy League & IIM faculty-led courses, Harvard-style boardroom case studies, and verified Executive Specializations across all 11 core MBA disciplines.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#catalog-section" class="px-6 py-3.5 rounded-lg bg-[#00F5D4] hover:bg-[#33FFE3] border border-[#00F5D4] text-oxford-950 font-bold text-sm sm:text-base shadow-[0_0_20px_rgba(0,245,212,0.4)] hover:shadow-[0_0_28px_rgba(0,245,212,0.75)] transition-all flex items-center gap-2.5">
+                            <span>Explore 11 MBA Specializations</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#career-recommender" class="px-6 py-3.5 rounded-lg bg-oxford-800/90 hover:bg-oxford-700 border border-slate-600/80 text-alabaster-50 font-semibold text-sm sm:text-base transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-route text-brass-400 text-xs"></i>
+                            <span>Find Your Career Track</span>
+                        </a>
+                    </div>
+
+                    <!-- Refined Glassmorphic Institutional Stats Bar -->
+                    <div class="grid grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-oxford-950/60 backdrop-blur-md border border-slate-700/70 max-w-xl mt-6">
+                        <div class="border-r border-slate-800 pr-3">
+                            <div class="text-2xl sm:text-3xl font-bold text-white font-serif">11</div>
+                            <div class="text-xs text-slate-400 mt-0.5 font-medium">MBA Specializations</div>
+                        </div>
+                        <div class="border-r border-slate-800 px-3">
+                            <div class="text-2xl sm:text-3xl font-bold text-brass-400 font-serif">15+</div>
+                            <div class="text-xs text-slate-400 mt-0.5 font-medium">Case-Driven Courses</div>
+                        </div>
+                        <div class="pl-3">
+                            <div class="text-xl sm:text-2xl font-bold text-white font-serif leading-tight">Harvard</div>
+                            <div class="text-xs text-slate-400 mt-0.5 font-medium">Style Case Method</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Featured Executive Case Spotlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-xl bg-oxford-950/90 border border-slate-700/80 p-6 sm:p-7 shadow-2xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-md bg-brass-500/15 text-brass-300 text-[11px] font-bold uppercase tracking-[0.12em] border border-brass-500/30">
+                                Flagship Executive Track
+                            </span>
+                            <span class="text-xs text-slate-300 flex items-center gap-1.5 font-medium">
+                                <i class="fa-solid fa-star text-brass-400"></i> 4.96 <span class="text-slate-400">(2,410 alumni)</span>
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2.5 leading-snug">
+                            Corporate Valuation, LBO & M&A Deal Structuring
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                            Build institutional-grade DCF, comparable company, and leveraged buyout models using real-world cross-border acquisition case studies.
+                        </p>
+
+                        <!-- Faculty Mini Profile -->
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-lg bg-oxford-900/90 border border-slate-800 mb-5">
+                            <div class="w-11 h-11 rounded-lg bg-brass-500/15 border border-brass-400/40 flex items-center justify-center text-brass-300 font-serif font-bold text-base">
+                                RV
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Prof. Raghavendra Varma, CFA</div>
+                                <div class="text-xs text-slate-400">Visiting Finance Chair • Ex-Goldman Sachs MD</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Academic Weight</span>
+                                <span class="text-sm font-bold text-brass-400">4.0 Executive Credits</span>
+                            </div>
+                            <button onclick="openCourseModal(1)" class="px-4 py-2.5 rounded-lg bg-alabaster-50 hover:bg-brass-400 text-oxford-950 font-bold text-xs sm:text-sm transition-colors">
+                                Inspect Syllabus →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ACADEMIC PARTNER STRIP ==================== -->
+    <div class="bg-alabaster-100 border-b border-stone py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-pewter">Curriculum Benchmarked With Frameworks From:</span>
+            <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-oxford-800 font-serif font-bold text-sm sm:text-base tracking-wide opacity-85">
+                <span>WHARTON EXECUTIVE</span>
+                <span>IIM AHMEDABAD</span>
+                <span>INSEAD GLOBAL</span>
+                <span>HARVARD CASE METHOD</span>
+                <span>LONDON BUSINESS SCHOOL</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COMPLETE MBA SPECIALIZATIONS & CATALOG ==================== -->
+    <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        
+        <!-- Section Header + Difficulty & Sort Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.16em] text-brass-600">Comprehensive Business Curriculum</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford-900 mt-1.5">
+                    Explore All 11 MBA Specializations
+                </h2>
+                <p class="text-pewter text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                    Select an MBA concentration below to filter courses, case simulations, and executive certificates tailored to your domain.
+                </p>
+            </div>
+
+            <!-- Difficulty & Sort Dropdowns -->
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <select id="level-filter" onchange="renderCourses()" class="px-3.5 py-2.5 rounded-lg bg-white border border-stone text-sm font-medium text-charcoal focus:outline-none focus:border-oxford-800 shadow-2xs">
+                    <option value="All">All Program Levels</option>
+                    <option value="Core MBA">Core MBA</option>
+                    <option value="Specialization">Specialization</option>
+                    <option value="Executive">Executive Leadership</option>
+                </select>
+
+                <select id="sort-filter" onchange="renderCourses()" class="px-3.5 py-2.5 rounded-lg bg-white border border-stone text-sm font-medium text-charcoal focus:outline-none focus:border-oxford-800 shadow-2xs">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="price-low">Tuition: Low to High</option>
+                    <option value="price-high">Tuition: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Interactive 11 MBA Specializations Filter Directory -->
+        <div class="mb-8">
+            <div id="specialization-pills" class="flex items-center gap-2.5 overflow-x-auto pb-3 no-scrollbar">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Active Filter Summary Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white px-5 py-3.5 rounded-xl border border-stone mb-8 shadow-2xs">
+            <div class="flex items-center gap-2 text-sm text-pewter">
+                <span class="font-bold text-oxford-900" id="course-count-display">15</span>
+                <span>executive courses available in</span>
+                <span id="active-spec-label" class="px-2.5 py-0.5 rounded-md bg-oxford-900 text-brass-300 font-semibold text-xs">
+                    All Specializations
+                </span>
+            </div>
+            <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-brass-600 hover:text-brass-700 underline underline-offset-4">
+                Reset All Filters
+            </button>
+        </div>
+
+        <!-- Course Catalog Grid -->
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty State (If Search + Filter matches nothing) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-stone">
+            <div class="w-16 h-16 rounded-xl bg-alabaster-100 text-pewter flex items-center justify-center mx-auto mb-4 text-2xl border border-stone">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-oxford-900">No matching MBA courses found</h3>
+            <p class="text-pewter text-sm mt-1 max-w-md mx-auto">Try adjusting your search keywords or switching back to all 11 MBA specializations.</p>
+            <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-lg bg-oxford-900 text-white text-sm font-semibold hover:bg-oxford-800 transition-colors">
+                View All Courses
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== INTERACTIVE MBA CAREER TRACK RECOMMENDER ==================== -->
+    <section id="career-recommender" class="bg-oxford-900 architectural-grid text-alabaster-50 py-16 border-y border-oxford-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brass-400">
+                    <i class="fa-solid fa-compass"></i> Interactive Career Path Engine
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-white">
+                    Curate Your Post-MBA Leadership Track
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                    Select your target executive role below to receive a customized 3-course MBA concentration pathway and skill blueprint.
+                </p>
+            </div>
+
+            <!-- Role Selector Buttons -->
+            <div id="role-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Recommended Pathway Result Card -->
+            <div id="career-pathway-card" class="rounded-2xl bg-oxford-950/90 border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-oxford-950 text-slate-400 py-12 border-t border-oxford-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800/80">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-lg bg-brass-500 flex items-center justify-center text-oxford-950 font-serif font-bold text-lg">S</div>
+                        <span class="font-serif font-bold text-xl text-white">Sagar_<span class="text-brass-400">Skills_Institue</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        The premier online management school platform dedicated to rigorous MBA specializations, Harvard-style case studies, and executive credentialing for global leaders.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-alabaster-50 font-semibold text-xs uppercase tracking-[0.14em] mb-3">Top Concentrations</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="selectSpecializationAndScroll('Finance & Investment Banking')" class="hover:text-brass-400 transition-colors">Finance & Investment Banking</button></li>
+                        <li><button onclick="selectSpecializationAndScroll('Strategy & Management Consulting')" class="hover:text-brass-400 transition-colors">Strategy & Consulting</button></li>
+                        <li><button onclick="selectSpecializationAndScroll('Marketing & Brand Management')" class="hover:text-brass-400 transition-colors">Marketing & Brand Strategy</button></li>
+                        <li><button onclick="selectSpecializationAndScroll('Business Analytics & Data Science')" class="hover:text-brass-400 transition-colors">Business Analytics & AI</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-alabaster-50 font-semibold text-xs uppercase tracking-[0.14em] mb-3">Executive Tracks</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="selectSpecializationAndScroll('Entrepreneurship & Venture Capital')" class="hover:text-brass-400 transition-colors">Venture Capital & Startups</button></li>
+                        <li><button onclick="selectSpecializationAndScroll('FinTech & Digital Transformation')" class="hover:text-brass-400 transition-colors">FinTech & Digital Strategy</button></li>
+                        <li><button onclick="selectSpecializationAndScroll('Sustainability & ESG Management')" class="hover:text-brass-400 transition-colors">Sustainability & ESG</button></li>
+                        <li><button onclick="toggleDashboardDrawer(true)" class="hover:text-brass-400 transition-colors">Student Credit Portal</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 Sagar_Skills_Institue Executive Education Inc. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <span>AACSB-Aligned Curriculum</span>
+                    <span>•</span>
+                    <span>Case Method Pedagogy</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== COURSE SYLLABUS & DETAIL MODAL ==================== -->
+    <div id="course-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-oxford-950/80 backdrop-blur-sm">
+        <div class="bg-alabaster-50 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone relative">
+            <!-- Modal Header Banner -->
+            <div class="bg-oxford-900 text-alabaster-50 p-6 sm:p-8 relative border-b border-oxford-800">
+                <button onclick="closeCourseModal()" class="absolute top-5 right-5 w-10 h-10 rounded-lg bg-oxford-800 hover:bg-oxford-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-slate-700/70">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+                <div id="modal-badges" class="flex flex-wrap items-center gap-2 mb-3"></div>
+                <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug pr-8"></h2>
+                <p id="modal-subtitle" class="text-slate-300 text-sm mt-2 leading-relaxed"></p>
+
+                <!-- Quick Stats Row -->
+                <div id="modal-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800 text-xs"></div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Instructor Bio -->
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone shadow-2xs">
+                    <div id="modal-instructor-avatar" class="w-12 h-12 rounded-lg bg-oxford-900 text-brass-400 font-serif font-bold text-lg flex items-center justify-center shrink-0 border border-brass-500/30"></div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-brass-600">Faculty Chair</div>
+                        <div id="modal-instructor-name" class="font-bold text-oxford-900 text-base"></div>
+                        <div id="modal-instructor-bio" class="text-xs sm:text-sm text-pewter mt-0.5"></div>
+                    </div>
+                </div>
+
+                <!-- Harvard-Style Case Studies Included -->
+                <div>
+                    <h4 class="font-serif font-bold text-lg text-oxford-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-brass-600 text-sm"></i>
+                        <span>Boardroom Case Studies Included</span>
+                    </h4>
+                    <div id="modal-cases" class="grid sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Weekly MBA Syllabus -->
+                <div>
+                    <h4 class="font-serif font-bold text-lg text-oxford-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brass-600 text-sm"></i>
+                        <span>Weekly MBA Syllabus & Modules</span>
+                    </h4>
+                    <div id="modal-syllabus" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Executive Skills Gained -->
+                <div>
+                    <h4 class="text-[11px] font-bold uppercase tracking-[0.14em] text-pewter mb-2.5">Competencies & Skills Acquired</h4>
+                    <div id="modal-skills" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Sticky Modal Footer CTA -->
+            <div class="sticky bottom-0 bg-white border-t border-stone px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-pewter block">Executive Tuition</span>
+                    <span id="modal-price" class="text-2xl font-bold text-oxford-900 font-serif"></span>
+                </div>
+                <div id="modal-cta-container" class="flex items-center gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 'MY LEARNING' STUDENT DASHBOARD DRAWER ==================== -->
+    <div id="dashboard-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleDashboardDrawer(false)" class="absolute inset-0 bg-oxford-950/75 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Slide-over Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-xl bg-alabaster-50 shadow-2xl flex flex-col border-l border-stone">
+            <!-- Drawer Header -->
+            <div class="bg-oxford-900 text-alabaster-50 p-6 flex items-center justify-between border-b border-oxford-800">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-brass-400">Executive Portal</span>
+                    <h2 class="font-serif text-2xl font-bold mt-0.5 text-white">My MBA Learning Dashboard</h2>
+                </div>
+                <button onclick="toggleDashboardDrawer(false)" class="w-10 h-10 rounded-lg bg-oxford-800 hover:bg-oxford-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-slate-700/70">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Academic Progress Overview Cards -->
+            <div class="p-6 bg-white border-b border-stone">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3.5 rounded-xl bg-alabaster-50 border border-stone">
+                        <div id="dash-enrolled-count" class="text-2xl font-bold font-serif text-oxford-900">2</div>
+                        <div class="text-[11px] font-semibold text-pewter uppercase tracking-wider mt-0.5">Enrolled Courses</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-brass-50 border border-brass-300/60">
+                        <div id="dash-credits-count" class="text-2xl font-bold font-serif text-brass-600">4.0</div>
+                        <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">MBA Credits Earned</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-forest-50 border border-forest-700/20">
+                        <div id="dash-certs-count" class="text-2xl font-bold font-serif text-forest-700">1</div>
+                        <div class="text-[11px] font-semibold text-forest-800 uppercase tracking-wider mt-0.5">Certificates</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drawer Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Active Courses List -->
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.14em] text-pewter mb-3">Active MBA Coursework (Toggle Modules to Track Progress)</h3>
+                    <div id="dash-courses-list" class="space-y-4">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Earned Executive Certificates Section -->
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.14em] text-pewter mb-3">Verified Executive Credentials</h3>
+                    <div id="dash-certificates-list" class="space-y-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CERTIFICATE PREVIEW MODAL ==================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-oxford-950/85 backdrop-blur-sm">
+        <div class="bg-alabaster-50 rounded-2xl max-w-2xl w-full p-3 sm:p-4 shadow-2xl border border-brass-400 relative">
+            <!-- Double Hairline Gold & Oxford Navy Parchment Frame -->
+            <div class="border-2 border-oxford-900 rounded-xl p-1">
+                <div class="border border-brass-500 rounded-lg p-6 sm:p-10 text-center relative bg-gradient-to-b from-white via-alabaster-50 to-brass-50/40">
+                    <button onclick="closeCertificateModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-alabaster-100 hover:bg-alabaster-200 text-pewter hover:text-oxford-900 flex items-center justify-center border border-stone transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    
+                    <!-- Official Institutional Crest -->
+                    <div class="w-16 h-16 rounded-full bg-oxford-900 text-brass-400 font-serif font-bold text-2xl flex items-center justify-center mx-auto mb-3 shadow-md border-2 border-brass-400 ring-4 ring-brass-500/15">
+                        S
+                    </div>
+                    
+                    <div class="text-[11px] font-bold uppercase tracking-[0.25em] text-brass-600">Sagar_Skills_Institue Executive Education</div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-oxford-900 mt-2">Certificate of Executive Mastery</h3>
+                    <p class="text-xs sm:text-sm text-pewter mt-4">This officially certifies that</p>
+                    <div class="font-serif italic text-2xl sm:text-3xl font-bold text-oxford-900 my-1.5 border-b border-brass-400/70 inline-block px-10 pb-1.5">
+                        Executive Scholar
+                    </div>
+                    <p class="text-xs sm:text-sm text-pewter mt-4 max-w-md mx-auto leading-relaxed">
+                        has satisfactorily completed all Harvard-style boardroom case studies, quantitative evaluations, and executive modules for
+                    </p>
+                    <div id="cert-course-title" class="font-serif text-xl sm:text-2xl font-bold text-oxford-900 mt-3"></div>
+                    <div id="cert-course-spec" class="text-xs font-bold uppercase tracking-[0.14em] text-forest-700 mt-1.5"></div>
+
+                    <!-- Official Seal & Credential Footer -->
+                    <div class="mt-8 pt-5 border-t border-stone flex flex-col sm:flex-row items-center justify-between text-xs text-pewter gap-3">
+                        <div>Credential ID: <span id="cert-id" class="font-mono font-bold text-oxford-900"></span></div>
+                        <div class="flex items-center gap-1.5 text-brass-700 font-semibold">
+                            <i class="fa-solid fa-certificate text-brass-500"></i>
+                            <span>Office of the Academic Dean</span>
+                        </div>
+                        <div>Issued: November 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // 1. ALL 11 COMPLETE MBA SPECIALIZATIONS
+        const SPECIALIZATIONS = [
+            { id: 'All', name: 'All Specializations', short: 'All (11)', icon: 'fa-border-all' },
+            { id: 'Finance & Investment Banking', name: 'Finance & Investment Banking', short: 'Finance & IB', icon: 'fa-chart-line' },
+            { id: 'Marketing & Brand Management', name: 'Marketing & Brand Management', short: 'Marketing', icon: 'fa-bullhorn' },
+            { id: 'Strategy & Management Consulting', name: 'Strategy & Management Consulting', short: 'Strategy & Consulting', icon: 'fa-chess' },
+            { id: 'Operations & Supply Chain Management', name: 'Operations & Supply Chain Management', short: 'Operations & SCM', icon: 'fa-truck-fast' },
+            { id: 'Human Resource Management (HRM) & Organizational Behavior', name: 'Human Resource Management (HRM) & Organizational Behavior', short: 'HRM & Org Behavior', icon: 'fa-users-gear' },
+            { id: 'Business Analytics & Data Science', name: 'Business Analytics & Data Science', short: 'Business Analytics', icon: 'fa-database' },
+            { id: 'Entrepreneurship & Venture Capital', name: 'Entrepreneurship & Venture Capital', short: 'Entrepreneurship & VC', icon: 'fa-rocket' },
+            { id: 'International Business & Global Trade', name: 'International Business & Global Trade', short: 'International Business', icon: 'fa-globe' },
+            { id: 'Healthcare & Hospital Management', name: 'Healthcare & Hospital Management', short: 'Healthcare Mgmt', icon: 'fa-heart-pulse' },
+            { id: 'FinTech & Digital Transformation', name: 'FinTech & Digital Transformation', short: 'FinTech & Digital', icon: 'fa-microchip' },
+            { id: 'Sustainability & ESG Management', name: 'Sustainability & ESG Management', short: 'Sustainability & ESG', icon: 'fa-leaf' }
+        ];
+
+        // 2. COMPREHENSIVE 15-COURSE MBA CATALOG COVERING ALL 11 SPECIALIZATIONS
+        const COURSES = [
+            {
+                id: 1,
+                title: 'Corporate Valuation, LBO & M&A Deal Structuring',
+                subtitle: 'Master institutional DCF modeling, comparable multiples, and cross-border mergers.',
+                specialization: 'Finance & Investment Banking',
+                level: 'Core MBA',
+                instructor: 'Prof. Raghavendra Varma, CFA',
+                affiliation: 'Visiting Finance Chair • Ex-Goldman Sachs MD',
+                initials: 'RV',
+                rating: 4.96,
+                reviews: 2410,
+                duration: '6 Weeks',
+                credits: 4.0,
+                price: 249,
+                cases: ['Tata Motors Acquisition of Jaguar Land Rover', 'KKR Leveraged Buyout Valuation Simulation'],
+                skills: ['DCF Valuation', 'LBO Modeling', 'M&A Synergy Analysis', 'Capital Structure'],
+                modules: [
+                    'Module 1: Free Cash Flow Forecasting & WACC Calibration',
+                    'Module 2: Trading & Transaction Comparable Multiples',
+                    'Module 3: Leveraged Buyout (LBO) Debt Waterfall & IRR',
+                    'Module 4: Cross-Border M&A Accretion/Dilution & Negotiation'
+                ]
+            },
+            {
+                id: 2,
+                title: 'McKinsey-Style Structured Problem Solving & Corporate Strategy',
+                subtitle: 'Apply MECE issue trees, Porter’s Five Forces, and Blue Ocean frameworks to C-suite dilemmas.',
+                specialization: 'Strategy & Management Consulting',
+                level: 'Core MBA',
+                instructor: 'Dr. Elena Rostova',
+                affiliation: 'Former Partner at McKinsey & Co. • INSEAD Alumna',
+                initials: 'ER',
+                rating: 4.94,
+                reviews: 3180,
+                duration: '5 Weeks',
+                credits: 3.5,
+                price: 229,
+                cases: ['Netflix Streaming Pivot & Global Expansion', 'Airbnb Post-Pandemic Turnaround Strategy'],
+                skills: ['MECE Structuring', 'Competitive Advantage', 'C-Suite Storytelling', 'Market Entry'],
+                modules: [
+                    'Module 1: Hypothesis-Driven Problem Solving & MECE Trees',
+                    'Module 2: Industry Structure, Moats & Value Chain Economics',
+                    'Module 3: Corporate Portfolio Strategy & Strategic Alliances',
+                    'Module 4: Boardroom Executive Communication (Pyramid Principle)'
+                ]
+            },
+            {
+                id: 3,
+                title: 'Omnichannel Brand Architecture & Consumer Psychology',
+                subtitle: 'Build high-equity global brands using behavioral economics, pricing power, and digital growth.',
+                specialization: 'Marketing & Brand Management',
+                level: 'Core MBA',
+                instructor: 'Prof. Aarav Kulkarni',
+                affiliation: 'Marketing Chair, IIM Ahmedabad • Ex-Unilever VP',
+                initials: 'AK',
+                rating: 4.89,
+                reviews: 1890,
+                duration: '5 Weeks',
+                credits: 3.0,
+                price: 199,
+                cases: ['Nike Direct-to-Consumer Digital Ecosystem', 'L’Oréal Luxury Brand Portfolio Positioning'],
+                skills: ['Brand Equity', 'Consumer Behavior', 'Pricing Strategy', 'Go-To-Market'],
+                modules: [
+                    'Module 1: Customer-Based Brand Equity (CBBE) & Positioning',
+                    'Module 2: Behavioral Pricing & Psychological Anchoring',
+                    'Module 3: Omnichannel Customer Acquisition & Retention',
+                    'Module 4: Measuring Marketing ROI & Brand Valuation'
+                ]
+            },
+            {
+                id: 4,
+                title: 'Global Supply Chain Resilience & Lean Six Sigma',
+                subtitle: 'Design agile, risk-proof manufacturing networks, S&OP workflows, and inventory optimization.',
+                specialization: 'Operations & Supply Chain Management',
+                level: 'Specialization',
+                instructor: 'Prof. Marcus Vance, PhD',
+                affiliation: 'Operations Faculty • Ex-Amazon Global Logistics Director',
+                initials: 'MV',
+                rating: 4.91,
+                reviews: 1540,
+                duration: '6 Weeks',
+                credits: 3.5,
+                price: 219,
+                cases: ['Apple Just-in-Time Supply Chain Orchestration', 'Zara Fast-Fashion Agile Inventory Model'],
+                skills: ['Supply Chain Risk', 'Lean Six Sigma', 'S&OP Planning', 'Inventory Optimization'],
+                modules: [
+                    'Module 1: Network Design, Nearshoring & Multi-Sourcing',
+                    'Module 2: Demand Forecasting & Bullwhip Effect Mitigation',
+                    'Module 3: Lean Operations, Kaizen & Six Sigma DMAIC',
+                    'Module 4: Control Towers & AI-Driven Logistics Automation'
+                ]
+            },
+            {
+                id: 5,
+                title: 'People Analytics, Executive Leadership & Org Design',
+                subtitle: 'Lead high-performing organizational cultures, executive compensation, and change management.',
+                specialization: 'Human Resource Management (HRM) & Organizational Behavior',
+                level: 'Executive',
+                instructor: 'Prof. Claire Sterling',
+                affiliation: 'Organizational Behavior Chair • Wharton Fellow',
+                initials: 'CS',
+                rating: 4.87,
+                reviews: 1210,
+                duration: '4 Weeks',
+                credits: 3.0,
+                price: 189,
+                cases: ['Microsoft Culture Transformation under Satya Nadella', 'Google Project Oxygen People Analytics'],
+                skills: ['Change Management', 'People Analytics', 'Executive Negotiation', 'Org Architecture'],
+                modules: [
+                    'Module 1: Organizational Architecture & Matrix Governance',
+                    'Module 2: Predictive People Analytics & Attrition Modeling',
+                    'Module 3: Leading Large-Scale Cultural Transformation',
+                    'Module 4: Executive Compensation, Incentives & Board Dynamics'
+                ]
+            },
+            {
+                id: 6,
+                title: 'Predictive Business Analytics & GenAI Decision Strategy',
+                subtitle: 'Translate regression, A/B experimentation, and enterprise AI models into P&L impact.',
+                specialization: 'Business Analytics & Data Science',
+                level: 'Specialization',
+                instructor: 'Dr. Siddharth Menon',
+                affiliation: 'Decision Sciences Chair • Ex-Uber Head of Marketplace',
+                initials: 'SM',
+                rating: 4.95,
+                reviews: 2760,
+                duration: '6 Weeks',
+                credits: 4.0,
+                price: 239,
+                cases: ['Uber Dynamic Surge Pricing & Causal Inference', 'Starbucks Deep Brew AI Personalization'],
+                skills: ['Causal Inference', 'A/B Testing', 'Predictive Modeling', 'AI Governance'],
+                modules: [
+                    'Module 1: Managerial Statistics & Causal Experimentation',
+                    'Module 2: Customer Lifetime Value (CLV) & Churn Modeling',
+                    'Module 3: Optimization Models for Resource Allocation',
+                    'Module 4: Deploying Generative AI Workflows in the Enterprise'
+                ]
+            },
+            {
+                id: 7,
+                title: 'Venture Capital Term Sheets, Cap Tables & Blitzscaling',
+                subtitle: 'Master startup valuation, SAFE notes, liquidation preferences, and zero-to-one scaling.',
+                specialization: 'Entrepreneurship & Venture Capital',
+                level: 'Specialization',
+                instructor: 'Vikramaditya Mehta',
+                affiliation: 'General Partner, Sequoia-Backed Fund • Stanford GSB',
+                initials: 'VM',
+                rating: 4.97,
+                reviews: 2050,
+                duration: '5 Weeks',
+                credits: 3.5,
+                price: 249,
+                cases: ['Stripe Early-Stage Product-Market Fit & Scaling', 'Zomato IPO & Multi-Round Cap Table Evolution'],
+                skills: ['Term Sheet Negotiation', 'Cap Table Modeling', 'Unit Economics', 'VC Due Diligence'],
+                modules: [
+                    'Module 1: Validating Unit Economics (LTV:CAC & Payback)',
+                    'Module 2: Seed to Series C Cap Tables & Dilution Math',
+                    'Module 3: Negotiating Term Sheets & Liquidation Preferences',
+                    'Module 4: Blitzscaling Operations & Exit Path Strategy'
+                ]
+            },
+            {
+                id: 8,
+                title: 'Cross-Border Trade, Geopolitics & Emerging Markets',
+                subtitle: 'Navigate FX hedging, tariff regimes, sovereign risk, and multi-market expansion.',
+                specialization: 'International Business & Global Trade',
+                level: 'Core MBA',
+                instructor: 'Prof. Henrik Lindqvist',
+                affiliation: 'Global Economics Chair • London Business School',
+                initials: 'HL',
+                rating: 4.86,
+                reviews: 980,
+                duration: '4 Weeks',
+                credits: 3.0,
+                price: 199,
+                cases: ['BYD Global EV Export & Tariff Navigation', 'Unilever Emerging Market Distribution Playbook'],
+                skills: ['FX Risk Hedging', 'Geopolitical Strategy', 'Cross-Border M&A', 'Trade Compliance'],
+                modules: [
+                    'Module 1: Macroeconomic Cycles & Currency Hedging Instruments',
+                    'Module 2: Geopolitical Risk Assessment & Supply Diversification',
+                    'Module 3: CAGE Distance Framework for Market Entry',
+                    'Module 4: Global Joint Ventures & Regulatory Diplomacy'
+                ]
+            },
+            {
+                id: 9,
+                title: 'Healthcare Systems Strategy, Pharma & Hospital Economics',
+                subtitle: 'Optimize hospital operations, value-based care delivery, and biopharma commercialization.',
+                specialization: 'Healthcare & Hospital Management',
+                level: 'Specialization',
+                instructor: 'Dr. Ananya Deshmukh, MD, MBA',
+                affiliation: 'Healthcare Management Chair • Johns Hopkins Fellow',
+                initials: 'AD',
+                rating: 4.90,
+                reviews: 840,
+                duration: '5 Weeks',
+                credits: 3.5,
+                price: 219,
+                cases: ['Narayana Health High-Volume Cardiac Care Model', 'Novo Nordisk GLP-1 Commercialization Strategy'],
+                skills: ['Hospital Operations', 'Health Economics', 'Pharma Pricing', 'Value-Based Care'],
+                modules: [
+                    'Module 1: Healthcare Payer-Provider Economics & Reimbursement',
+                    'Module 2: Lean Hospital Throughput & Patient Flow Optimization',
+                    'Module 3: Biopharma R&D Pipeline Valuation & Market Access',
+                    'Module 4: Digital Health, Telemedicine & Regulatory Strategy'
+                ]
+            },
+            {
+                id: 10,
+                title: 'FinTech Disruption, Digital Banking & Embedded Finance',
+                subtitle: 'Architect payment rails, digital lending underwriting, CBDCs, and platform business models.',
+                specialization: 'FinTech & Digital Transformation',
+                level: 'Executive',
+                instructor: 'Prof. David Chen',
+                affiliation: 'Digital Finance Chair • Ex-Ant Group Strategy Lead',
+                initials: 'DC',
+                rating: 4.93,
+                reviews: 1690,
+                duration: '5 Weeks',
+                credits: 3.5,
+                price: 229,
+                cases: ['UPI & India Stack Real-Time Payment Revolution', 'Revolut Super-App Unit Economics & Licensing'],
+                skills: ['Embedded Finance', 'Payment Rails', 'Credit Underwriting', 'Digital Transformation'],
+                modules: [
+                    'Module 1: Real-Time Payment Infrastructure & Open Banking APIs',
+                    'Module 2: Alternative Data Credit Scoring & Neobank Economics',
+                    'Module 3: Tokenization, Smart Contracts & Institutional DeFi',
+                    'Module 4: Legacy Bank Digital Transformation Playbook'
+                ]
+            },
+            {
+                id: 11,
+                title: 'ESG Investing, Carbon Markets & Sustainable Strategy',
+                subtitle: 'Integrate Scope 1-3 decarbonization, green bonds, and circular economy models into corporate ROI.',
+                specialization: 'Sustainability & ESG Management',
+                level: 'Executive',
+                instructor: 'Dr. Freja Lindholm',
+                affiliation: 'Sustainable Business Chair • Oxford Saïd Fellow',
+                initials: 'FL',
+                rating: 4.88,
+                reviews: 1120,
+                duration: '4 Weeks',
+                credits: 3.0,
+                price: 199,
+                cases: ['Ørsted Transition from Fossil Fuels to Offshore Wind', 'Patagonia Purpose-Driven Governance Structure'],
+                skills: ['ESG Reporting', 'Carbon Accounting', 'Green Finance', 'Circular Supply Chains'],
+                modules: [
+                    'Module 1: Materiality Assessments & ISSB/GRI ESG Frameworks',
+                    'Module 2: Scope 1, 2 & 3 Emissions & Carbon Credit Markets',
+                    'Module 3: Sustainable Finance, Green Bonds & Impact Investing',
+                    'Module 4: Circular Economy Business Model Redesign'
+                ]
+            },
+            {
+                id: 12,
+                title: 'Private Equity Value Creation & Turnaround Management',
+                subtitle: 'Execute post-acquisition operational improvements, working capital release, and debt restructuring.',
+                specialization: 'Finance & Investment Banking',
+                level: 'Executive',
+                instructor: 'Jonathan Sterling-Hayes',
+                affiliation: 'Senior Operating Partner • Ex-Blackstone Portfolio Ops',
+                initials: 'JS',
+                rating: 4.92,
+                reviews: 1340,
+                duration: '5 Weeks',
+                credits: 3.5,
+                price: 259,
+                cases: ['Hilton Hotels Private Equity Operational Turnaround', 'Distressed Retail Working Capital Restructuring'],
+                skills: ['100-Day Value Plan', 'Working Capital Ops', 'Debt Restructuring', 'EBITDA Expansion'],
+                modules: [
+                    'Module 1: The PE 100-Day Value Creation Blueprint',
+                    'Module 2: Pricing Optimization & Gross Margin Expansion',
+                    'Module 3: Cash Conversion Cycle & Working Capital Release',
+                    'Module 4: Distressed Debt & Chapter 11 Restructuring'
+                ]
+            },
+            {
+                id: 13,
+                title: 'B2B Enterprise Sales, Key Account & SaaS Revenue Ops',
+                subtitle: 'Scale predictable ARR engines, enterprise deal cycles, and net dollar retention.',
+                specialization: 'Marketing & Brand Management',
+                level: 'Specialization',
+                instructor: 'Prof. Natasha Kapoor',
+                affiliation: 'B2B Growth Faculty • Ex-Salesforce SVP',
+                initials: 'NK',
+                rating: 4.88,
+                reviews: 1410,
+                duration: '4 Weeks',
+                credits: 3.0,
+                price: 189,
+                cases: ['Snowflake Consumption Pricing & Enterprise Land-and-Expand', 'HubSpot Inbound Flywheel Architecture'],
+                skills: ['Enterprise Sales', 'SaaS Metrics (NRR)', 'Account-Based Marketing', 'RevOps'],
+                modules: [
+                    'Module 1: Enterprise Buyer Committees & MEDDIC Qualification',
+                    'Module 2: SaaS Pricing Tiers & Net Dollar Retention (NDR)',
+                    'Module 3: Account-Based Marketing (ABM) & Pipeline Velocity',
+                    'Module 4: Customer Success & Strategic Account Expansion'
+                ]
+            },
+            {
+                id: 14,
+                title: 'Executive Negotiation, Game Theory & Deal Making',
+                subtitle: 'Master multi-party coalition building, BATNA leverage, and high-stakes conflict resolution.',
+                specialization: 'Strategy & Management Consulting',
+                level: 'Executive',
+                instructor: 'Prof. William Vance-Houghton',
+                affiliation: 'Negotiation Lab Director • Harvard Law & HBS Alumnus',
+                initials: 'WV',
+                rating: 4.98,
+                reviews: 2890,
+                duration: '4 Weeks',
+                credits: 3.0,
+                price: 219,
+                cases: ['Disney-Pixar Acquisition Negotiation Simulation', 'Cross-Cultural Joint Venture Deadlock Resolution'],
+                skills: ['BATNA & ZOPA', 'Game Theory', 'Multi-Party Deals', 'Conflict Resolution'],
+                modules: [
+                    'Module 1: Distributive vs. Integrative Value Creation',
+                    'Module 2: Game Theory, Credible Commitments & Signaling',
+                    'Module 3: Multi-Party Coalitions & Boardroom Politics',
+                    'Module 4: Cross-Cultural Negotiation & Crisis De-escalation'
+                ]
+            },
+            {
+                id: 15,
+                title: 'Enterprise Digital Transformation & Cloud Operating Models',
+                subtitle: 'Lead agile product transformation, legacy ERP modernization, and cybersecurity governance.',
+                specialization: 'FinTech & Digital Transformation',
+                level: 'Core MBA',
+                instructor: 'Dr. Karthik Subramanian',
+                affiliation: 'Digital Strategy Chair • Ex-BCG Platinion Managing Director',
+                initials: 'KS',
+                rating: 4.89,
+                reviews: 1180,
+                duration: '5 Weeks',
+                credits: 3.5,
+                price: 209,
+                cases: ['DBS Bank Digital Transformation to World’s Best Bank', 'Walmart Cloud & Omnichannel Tech Reinvention'],
+                skills: ['Agile at Scale', 'Platform Architecture', 'Tech M&A Integration', 'Cyber Governance'],
+                modules: [
+                    'Module 1: Assessing Digital Maturity & Platform Economics',
+                    'Module 2: Shifting from Project-Based IT to Product Pods',
+                    'Module 3: Cloud Migration ROI & Data Lake Strategy',
+                    'Module 4: Board-Level Cybersecurity & Operational Resilience'
+                ]
+            }
+        ];
+
+        // 3. CAREER TRACK RECOMMENDER DATA
+        const CAREER_TRACKS = [
+            {
+                id: 'consultant',
+                role: 'Management Consultant',
+                firmExample: 'MBB (McKinsey, BCG, Bain)',
+                icon: 'fa-chess-knight',
+                summary: 'Master structured hypothesis-driven problem solving, C-suite communication, and cross-industry operational turnarounds.',
+                primarySpec: 'Strategy & Management Consulting',
+                avgComp: '$190K – $240K Total Comp',
+                courseIds: [2, 14, 6]
+            },
+            {
+                id: 'ibanker',
+                role: 'Investment Banker / PE',
+                firmExample: 'Goldman Sachs, Blackstone, KKR',
+                icon: 'fa-landmark',
+                summary: 'Develop institutional mastery in DCF valuation, leveraged buyouts, M&A deal structuring, and portfolio EBITDA expansion.',
+                primarySpec: 'Finance & Investment Banking',
+                avgComp: '$220K – $320K Total Comp',
+                courseIds: [1, 12, 8]
+            },
+            {
+                id: 'pm',
+                role: 'Product & Digital Leader',
+                firmExample: 'Big Tech, Stripe, High-Growth SaaS',
+                icon: 'fa-cubes',
+                summary: 'Bridge business strategy, causal data experimentation, digital platform architecture, and go-to-market growth.',
+                primarySpec: 'FinTech & Digital Transformation',
+                avgComp: '$185K – $260K Total Comp',
+                courseIds: [15, 6, 10]
+            },
+            {
+                id: 'vc',
+                role: 'Venture Capitalist / Founder',
+                firmExample: 'Tier-1 VC Funds & Series A+ Startups',
+                icon: 'fa-rocket',
+                summary: 'Evaluate early-stage unit economics, structure venture term sheets, manage dilution, and blitzscale category leaders.',
+                primarySpec: 'Entrepreneurship & Venture Capital',
+                avgComp: '$180K + Carry / Equity',
+                courseIds: [7, 10, 3]
+            },
+            {
+                id: 'brand',
+                role: 'Chief Marketing / Brand Officer',
+                firmExample: 'P&G, Unilever, LVMH, Enterprise SaaS',
+                icon: 'fa-bullseye',
+                summary: 'Command brand equity, behavioral pricing psychology, omnichannel consumer growth, and enterprise B2B revenue engines.',
+                primarySpec: 'Marketing & Brand Management',
+                avgComp: '$175K – $240K Total Comp',
+                courseIds: [3, 13, 6]
+            },
+            {
+                id: 'ops',
+                role: 'VP Operations & Sustainability',
+                firmExample: 'Amazon, Apple, Global Industrials',
+                icon: 'fa-globe',
+                summary: 'Architect resilient global supply chains, Lean Six Sigma excellence, and Scope 1–3 ESG decarbonization programs.',
+                primarySpec: 'Operations & Supply Chain Management',
+                avgComp: '$180K – $245K Total Comp',
+                courseIds: [4, 11, 8]
+            }
+        ];
+
+        // 4. APPLICATION STATE (Pre-populated with 2 active courses for immediate dashboard richness)
+        let state = {
+            selectedSpec: 'All',
+            searchQuery: '',
+            selectedRole: 'consultant',
+            enrolledCourses: {
+                1: {
+                    courseId: 1,
+                    completedModules: [0, 1, 2, 3], // 100% complete -> Certificate earned!
+                    enrolledDate: 'Oct 14, 2026'
+                },
+                2: {
+                    courseId: 2,
+                    completedModules: [0, 1], // 50% complete
+                    enrolledDate: 'Nov 03, 2026'
+                }
+            }
+        };
+
+        // 5. INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavDropdown();
+            renderSpecializationPills();
+            renderCourses();
+            renderCareerRecommender();
+            updateDashboardUI();
+
+            // Search Listeners (Desktop + Mobile)
+            const headerSearch = document.getElementById('header-search-input');
+            const mobileSearch = document.getElementById('mobile-search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+
+            const handleSearch = (e) => {
+                state.searchQuery = e.target.value.trim();
+                headerSearch.value = e.target.value;
+                mobileSearch.value = e.target.value;
+                if (state.searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderCourses();
+            };
+
+            headerSearch.addEventListener('input', handleSearch);
+            mobileSearch.addEventListener('input', handleSearch);
+        });
+
+        // 6. RENDER NAVIGATION MEGA DROPDOWN
+        function renderNavDropdown() {
+            const container = document.getElementById('nav-specializations-grid');
+            container.innerHTML = SPECIALIZATIONS.filter(s => s.id !== 'All').map(spec => `
+                <button onclick="selectSpecializationAndScroll('${spec.id}')" class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-alabaster-100 text-left transition-colors group">
+                    <div class="w-8 h-8 rounded-md bg-oxford-900/5 text-oxford-900 group-hover:bg-oxford-900 group-hover:text-brass-400 flex items-center justify-center text-xs transition-colors shrink-0">
+                        <i class="fa-solid ${spec.icon}"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-charcoal group-hover:text-oxford-900 line-clamp-1">${spec.name}</span>
+                </button>
+            `).join('');
+        }
+
+        // 7. RENDER 11 MBA SPECIALIZATION FILTER PILLS
+        function renderSpecializationPills() {
+            const container = document.getElementById('specialization-pills');
+            container.innerHTML = SPECIALIZATIONS.map(spec => {
+                const isActive = state.selectedSpec === spec.id;
+                const count = spec.id === 'All' 
+                    ? COURSES.length 
+                    : COURSES.filter(c => c.specialization === spec.id).length;
+
+                return `
+                    <button 
+                        onclick="selectSpecialization('${spec.id}')"
+                        class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all border ${
+                            isActive 
+                            ? 'bg-oxford-900 text-brass-300 border-oxford-900 shadow-sm' 
+                            : 'bg-white text-charcoal border-stone hover:border-oxford-800 hover:text-oxford-900'
+                        }"
+                    >
+                        <i class="fa-solid ${spec.icon} ${isActive ? 'text-brass-400' : 'text-pewter'}"></i>
+                        <span>${spec.short}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] ${
+                            isActive ? 'bg-oxford-800 text-alabaster-50' : 'bg-alabaster-100 text-pewter'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectSpecialization(specId) {
+            state.selectedSpec = specId;
+            renderSpecializationPills();
+            renderCourses();
+        }
+
+        function selectSpecializationAndScroll(specId) {
+            selectSpecialization(specId);
+            document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearSearch() {
+            state.searchQuery = '';
+            document.getElementById('header-search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderCourses();
+        }
+
+        function resetAllFilters() {
+            state.selectedSpec = 'All';
+            state.searchQuery = '';
+            document.getElementById('header-search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('level-filter').value = 'All';
+            document.getElementById('sort-filter').value = 'featured';
+            renderSpecializationPills();
+            renderCourses();
+        }
+
+        // 8. RENDER COURSE CATALOG GRID
+        function renderCourses() {
+            const levelFilter = document.getElementById('level-filter').value;
+            const sortFilter = document.getElementById('sort-filter').value;
+            const query = state.searchQuery.toLowerCase();
+
+            let filtered = COURSES.filter(course => {
+                const matchesSpec = state.selectedSpec === 'All' || course.specialization === state.selectedSpec;
+                const matchesLevel = levelFilter === 'All' || course.level === levelFilter;
+                const matchesQuery = !query || 
+                    course.title.toLowerCase().includes(query) ||
+                    course.subtitle.toLowerCase().includes(query) ||
+                    course.specialization.toLowerCase().includes(query) ||
+                    course.instructor.toLowerCase().includes(query) ||
+                    course.skills.some(s => s.toLowerCase().includes(query)) ||
+                    course.cases.some(c => c.toLowerCase().includes(query));
+                return matchesSpec && matchesLevel && matchesQuery;
+            });
+
+            // Sorting
+            if (sortFilter === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (sortFilter === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortFilter === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            // Update Summary Labels
+            document.getElementById('course-count-display').textContent = filtered.length;
+            document.getElementById('active-spec-label').textContent = state.selectedSpec;
+            const resetBtn = document.getElementById('reset-filters-btn');
+            if (state.selectedSpec !== 'All' || levelFilter !== 'All' || query.length > 0) {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+
+            const grid = document.getElementById('courses-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(course => {
+                const isEnrolled = Boolean(state.enrolledCourses[course.id]);
+                const levelBadgeStyle = 
+                    course.level === 'Core MBA' ? 'bg-oxford-900/5 text-oxford-800 border-oxford-800/20' :
+                    course.level === 'Executive' ? 'bg-brass-50 text-brass-700 border-brass-400/40' :
+                    'bg-forest-50 text-forest-700 border-forest-700/25';
+
+                // Muted institutional top category accent bars (Oxford Navy, Burnished Brass, Forest Slate)
+                const topAccentBar =
+                    course.level === 'Core MBA' ? 'bg-oxford-900' :
+                    course.level === 'Executive' ? 'bg-brass-500' :
+                    'bg-forest-700';
+
+                return `
+                    <article class="bg-white rounded-xl border border-stone hover:border-oxford-800/40 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+                        <div>
+                            <!-- Top Institutional Category Accent Bar -->
+                            <div class="h-1 ${topAccentBar}"></div>
+                            
+                            <div class="p-6">
+                                <!-- Specialization & Program Level -->
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brass-700 bg-brass-50 border border-brass-300/40 px-2.5 py-1 rounded-md line-clamp-1">
+                                        ${course.specialization}
+                                    </span>
+                                    <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-md border ${levelBadgeStyle}">
+                                        ${course.level}
+                                    </span>
+                                </div>
+
+                                <!-- Course Title -->
+                                <h3 onclick="openCourseModal(${course.id})" class="font-serif text-xl font-bold text-oxford-900 group-hover:text-brass-600 transition-colors cursor-pointer leading-snug mb-2">
+                                    ${course.title}
+                                </h3>
+
+                                <p class="text-xs sm:text-sm text-pewter line-clamp-2 mb-4 leading-relaxed">
+                                    ${course.subtitle}
+                                </p>
+
+                                <!-- Case Study Highlight Pill -->
+                                <div class="p-2.5 rounded-lg bg-alabaster-50 border border-stone mb-4 flex items-start gap-2">
+                                    <i class="fa-solid fa-briefcase text-brass-600 text-xs mt-0.5"></i>
+                                    <div class="text-xs text-charcoal line-clamp-1">
+                                        <span class="font-semibold text-oxford-900">Case:</span> ${course.cases[0]}
+                                    </div>
+                                </div>
+
+                                <!-- Instructor Info -->
+                                <div class="flex items-center gap-3 pt-2">
+                                    <div class="w-9 h-9 rounded-lg bg-oxford-900 text-brass-400 font-serif font-bold text-xs flex items-center justify-center shrink-0 border border-brass-500/30">
+                                        ${course.initials}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-bold text-oxford-900 truncate">${course.instructor}</div>
+                                        <div class="text-[11px] text-pewter truncate">${course.affiliation}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Meta + Buttons -->
+                        <div class="px-6 py-4 bg-alabaster-50/90 border-t border-stone">
+                            <div class="flex items-center justify-between text-xs text-pewter mb-3.5">
+                                <div class="flex items-center gap-1 font-semibold text-oxford-900">
+                                    <i class="fa-solid fa-star text-brass-500"></i>
+                                    <span>${course.rating}</span>
+                                    <span class="text-pewter font-normal">(${course.reviews.toLocaleString()})</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span><i class="fa-regular fa-clock text-pewter mr-1"></i>${course.duration}</span>
+                                    <span class="font-semibold text-forest-700">${course.credits.toFixed(1)} Cr</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2.5">
+                                <div class="font-serif text-xl font-bold text-oxford-900">
+                                    $${course.price}
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openCourseModal(${course.id})" class="px-3.5 py-2 rounded-lg border border-stone bg-white hover:border-oxford-900 text-oxford-900 font-semibold text-xs transition-colors">
+                                        Syllabus
+                                    </button>
+                                    ${isEnrolled 
+                                        ? `<button onclick="toggleDashboardDrawer(true)" class="px-4 py-2 rounded-lg bg-forest-700 hover:bg-forest-800 text-white font-semibold text-xs flex items-center gap-1.5 shadow-2xs transition-colors">
+                                            <i class="fa-solid fa-check"></i> Enrolled
+                                           </button>`
+                                        : `<button onclick="enrollInCourse(${course.id})" class="px-4 py-2 rounded-lg bg-oxford-900 hover:bg-brass-500 text-white hover:text-oxford-950 font-semibold text-xs shadow-2xs transition-colors">
+                                            Enroll Now
+                                           </button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 9. COURSE SYLLABUS MODAL LOGIC
+        function openCourseModal(courseId) {
+            const course = COURSES.find(c => c.id === courseId);
+            if (!course) return;
+
+            const isEnrolled = Boolean(state.enrolledCourses[course.id]);
+
+            document.getElementById('modal-badges').innerHTML = `
+                <span class="px-3 py-1 rounded-md bg-brass-500/20 text-brass-300 border border-brass-500/35 text-xs font-bold uppercase tracking-wider">
+                    ${course.specialization}
+                </span>
+                <span class="px-3 py-1 rounded-md bg-oxford-800 text-alabaster-100 text-xs font-semibold border border-slate-700/70">
+                    ${course.level}
+                </span>
+            `;
+
+            document.getElementById('modal-title').textContent = course.title;
+            document.getElementById('modal-subtitle').textContent = course.subtitle;
+
+            document.getElementById('modal-stats').innerHTML = `
+                <div>
+                    <span class="text-slate-400 block">Alumni Rating</span>
+                    <span class="text-white font-bold text-sm"><i class="fa-solid fa-star text-brass-400 mr-1"></i>${course.rating} (${course.reviews.toLocaleString()})</span>
+                </div>
+                <div>
+                    <span class="text-slate-400 block">Duration</span>
+                    <span class="text-white font-bold text-sm">${course.duration} • Self-Paced</span>
+                </div>
+                <div>
+                    <span class="text-slate-400 block">Academic Weight</span>
+                    <span class="text-brass-400 font-bold text-sm">${course.credits.toFixed(1)} MBA Credits</span>
+                </div>
+                <div>
+                    <span class="text-slate-400 block">Credential</span>
+                    <span class="text-white font-bold text-sm">Verified Certificate</span>
+                </div>
+            `;
+
+            document.getElementById('modal-instructor-avatar').textContent = course.initials;
+            document.getElementById('modal-instructor-name').textContent = course.instructor;
+            document.getElementById('modal-instructor-bio').textContent = course.affiliation;
+
+            document.getElementById('modal-cases').innerHTML = course.cases.map(caseTitle => `
+                <div class="p-3.5 rounded-xl bg-brass-50 border border-brass-300/60 flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brass-500/15 text-brass-700 flex items-center justify-center shrink-0 text-xs">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-brass-700">Harvard-Style Case</div>
+                        <div class="text-xs font-bold text-oxford-900 mt-0.5">${caseTitle}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-syllabus').innerHTML = course.modules.map((mod, idx) => `
+                <div class="p-3.5 rounded-xl bg-white border border-stone flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-md bg-oxford-900 text-brass-400 text-xs font-bold flex items-center justify-center shrink-0">
+                            0${idx + 1}
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-oxford-900">${mod}</span>
+                    </div>
+                    <span class="text-[11px] text-pewter shrink-0 hidden sm:inline">Case + Evaluation</span>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-skills').innerHTML = course.skills.map(skill => `
+                <span class="px-3 py-1.5 rounded-lg bg-white text-oxford-900 text-xs font-semibold border border-stone">
+                    ${skill}
+                </span>
+            `).join('');
+
+            document.getElementById('modal-price').textContent = `$${course.price}`;
+
+            document.getElementById('modal-cta-container').innerHTML = isEnrolled
+                ? `<button onclick="closeCourseModal(); toggleDashboardDrawer(true);" class="px-6 py-3 rounded-lg bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                    <i class="fa-solid fa-graduation-cap"></i> Go to My Learning
+                   </button>`
+                : `<button onclick="enrollInCourse(${course.id}); openCourseModal(${course.id});" class="px-6 py-3 rounded-lg bg-brass-500 hover:bg-brass-400 text-oxford-950 font-bold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                    <i class="fa-solid fa-plus-circle"></i> Enroll Now
+                   </button>`;
+
+            const modal = document.getElementById('course-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCourseModal() {
+            const modal = document.getElementById('course-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 10. ENROLLMENT & 'MY LEARNING' STUDENT DASHBOARD LOGIC
+        function enrollInCourse(courseId) {
+            if (state.enrolledCourses[courseId]) return;
+            const course = COURSES.find(c => c.id === courseId);
+            if (!course) return;
+
+            state.enrolledCourses[courseId] = {
+                courseId: courseId,
+                completedModules: [0], // Start with Module 1 unlocked/completed for momentum
+                enrolledDate: 'Nov 24, 2026'
+            };
+
+            renderCourses();
+            renderCareerRecommender();
+            updateDashboardUI();
+            showToast(`Enrolled in "${course.title}" (+${course.credits.toFixed(1)} MBA Credits track)`, 'success');
+        }
+
+        function toggleModuleCompletion(courseId, moduleIndex) {
+            const enrollment = state.enrolledCourses[courseId];
+            const course = COURSES.find(c => c.id === courseId);
+            if (!enrollment || !course) return;
+
+            const idx = enrollment.completedModules.indexOf(moduleIndex);
+            if (idx > -1) {
+                enrollment.completedModules.splice(idx, 1);
+            } else {
+                enrollment.completedModules.push(moduleIndex);
+                if (enrollment.completedModules.length === course.modules.length) {
+                    showToast(`Congratulations! Executive Certificate unlocked for ${course.title}`, 'gold');
+                }
+            }
+
+            updateDashboardUI();
+        }
+
+        function updateDashboardUI() {
+            const enrolledIds = Object.keys(state.enrolledCourses).map(Number);
+            document.getElementById('enrolled-badge-count').textContent = enrolledIds.length;
+            document.getElementById('dash-enrolled-count').textContent = enrolledIds.length;
+
+            let earnedCredits = 0;
+            let earnedCertificates = [];
+
+            const coursesListEl = document.getElementById('dash-courses-list');
+            const certsListEl = document.getElementById('dash-certificates-list');
+
+            if (enrolledIds.length === 0) {
+                coursesListEl.innerHTML = `<div class="p-6 text-center bg-white rounded-xl border border-stone text-sm text-pewter">No active courses yet. Enroll in any MBA specialization to begin.</div>`;
+            } else {
+                coursesListEl.innerHTML = enrolledIds.map(id => {
+                    const course = COURSES.find(c => c.id === id);
+                    const enrollment = state.enrolledCourses[id];
+                    const totalMods = course.modules.length;
+                    const completedCount = enrollment.completedModules.length;
+                    const percent = Math.round((completedCount / totalMods) * 100);
+
+                    if (percent === 100) {
+                        earnedCredits += course.credits;
+                        earnedCertificates.push(course);
+                    } else {
+                        earnedCredits += Number(((percent / 100) * course.credits).toFixed(1));
+                    }
+
+                    return `
+                        <div class="bg-white rounded-xl border border-stone p-4 shadow-2xs">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass-600">${course.specialization}</span>
+                                    <h4 class="font-serif font-bold text-base text-oxford-900 leading-snug">${course.title}</h4>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-bold ${percent === 100 ? 'bg-forest-50 text-forest-700 border border-forest-700/20' : 'bg-oxford-900 text-brass-300'}">
+                                    ${percent}%
+                                </span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="w-full h-2 bg-alabaster-200 rounded-full overflow-hidden mb-3">
+                                <div class="h-full transition-all duration-300 ${percent === 100 ? 'bg-forest-700' : 'bg-brass-500'}" style="width: ${percent}%"></div>
+                            </div>
+
+                            <!-- Interactive Module Checkboxes -->
+                            <div class="space-y-1.5 pt-1">
+                                ${course.modules.map((mod, mIdx) => {
+                                    const isDone = enrollment.completedModules.includes(mIdx);
+                                    return `
+                                        <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-alabaster-50 cursor-pointer border border-transparent hover:border-stone transition-colors">
+                                            <input 
+                                                type="checkbox" 
+                                                ${isDone ? 'checked' : ''} 
+                                                onchange="toggleModuleCompletion(${course.id}, ${mIdx})"
+                                                class="w-4 h-4 rounded text-brass-600 focus:ring-brass-500 accent-oxford-900 cursor-pointer"
+                                            >
+                                            <span class="text-xs ${isDone ? 'line-through text-pewter/70' : 'text-charcoal font-medium'}">${mod}</span>
+                                        </label>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('dash-credits-count').textContent = earnedCredits.toFixed(1);
+            document.getElementById('dash-certs-count').textContent = earnedCertificates.length;
+
+            if (earnedCertificates.length === 0) {
+                certsListEl.innerHTML = `<div class="p-4 rounded-xl bg-white border border-dashed border-stone text-xs text-pewter text-center">Complete 100% of a course's modules to issue your Executive Certificate.</div>`;
+            } else {
+                certsListEl.innerHTML = earnedCertificates.map(certCourse => `
+                    <div class="p-4 rounded-xl bg-gradient-to-r from-oxford-950 to-oxford-900 text-white flex items-center justify-between gap-3 shadow-md border border-brass-500/30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-brass-500/15 border border-brass-400/40 text-brass-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-award text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-white line-clamp-1">${certCourse.title}</div>
+                                <div class="text-[11px] text-brass-300">${certCourse.credits.toFixed(1)} MBA Credits • Verified</div>
+                            </div>
+                        </div>
+                        <button onclick="openCertificateModal(${certCourse.id})" class="px-3 py-1.5 rounded-lg bg-brass-500 hover:bg-brass-400 text-oxford-950 font-bold text-xs shrink-0 transition-colors">
+                            View
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleDashboardDrawer(open) {
+            const drawer = document.getElementById('dashboard-drawer');
+            if (open) {
+                updateDashboardUI();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        // 11. CERTIFICATE PREVIEW MODAL
+        function openCertificateModal(courseId) {
+            const course = COURSES.find(c => c.id === courseId);
+            if (!course) return;
+            document.getElementById('cert-course-title').textContent = course.title;
+            document.getElementById('cert-course-spec').textContent = `${course.specialization} • ${course.credits.toFixed(1)} Executive Credits`;
+            document.getElementById('cert-id').textContent = `MBAV-2026-00${course.id}9X`;
+            const modal = document.getElementById('certificate-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertificateModal() {
+            const modal = document.getElementById('certificate-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 12. INTERACTIVE CAREER TRACK RECOMMENDER
+        function renderCareerRecommender() {
+            const roleGrid = document.getElementById('role-selector-grid');
+            roleGrid.innerHTML = CAREER_TRACKS.map(track => {
+                const isSelected = state.selectedRole === track.id;
+                return `
+                    <button 
+                        onclick="selectCareerRole('${track.id}')"
+                        class="p-4 rounded-xl border text-left transition-all flex flex-col justify-between gap-3 ${
+                            isSelected 
+                            ? 'bg-brass-500 text-oxford-950 border-brass-400 shadow-lg' 
+                            : 'bg-oxford-950/80 text-alabaster-50 border-slate-700/80 hover:border-brass-400/60'
+                        }"
+                    >
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center ${
+                            isSelected ? 'bg-oxford-950 text-brass-400' : 'bg-oxford-800 text-brass-400'
+                        }">
+                            <i class="fa-solid ${track.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm leading-tight">${track.role}</div>
+                            <div class="text-[11px] mt-1 ${isSelected ? 'text-oxford-900 font-semibold' : 'text-slate-400'}">${track.firmExample}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const activeTrack = CAREER_TRACKS.find(t => t.id === state.selectedRole);
+            const recommendedCourses = activeTrack.courseIds.map(id => COURSES.find(c => c.id === id));
+
+            document.getElementById('career-pathway-card').innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-md bg-brass-500/15 text-brass-300 border border-brass-500/35 text-xs font-bold">
+                                Recommended Concentration: ${activeTrack.primarySpec}
+                            </span>
+                            <span class="px-3 py-1 rounded-md bg-forest-700/30 text-emerald-300 border border-forest-700/60 text-xs font-semibold">
+                                Post-MBA Benchmark: ${activeTrack.avgComp}
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white">${activeTrack.role} Executive Blueprint</h3>
+                        <p class="text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">${activeTrack.summary}</p>
+                    </div>
+                    <button onclick="enrollFullTrack('${activeTrack.id}')" class="shrink-0 px-5 py-3 rounded-lg bg-brass-500 hover:bg-brass-400 text-oxford-950 font-bold text-sm shadow-md transition-colors">
+                        Enroll in Full 3-Course Track
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 pt-6">
+                    ${recommendedCourses.map((course, idx) => {
+                        const isEnrolled = Boolean(state.enrolledCourses[course.id]);
+                        return `
+                            <div class="p-4 rounded-xl bg-oxford-900/90 border border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between text-xs text-brass-400 font-bold mb-2">
+                                        <span>STEP 0${idx + 1}</span>
+                                        <span>${course.credits.toFixed(1)} Credits</span>
+                                    </div>
+                                    <h4 class="font-serif font-bold text-base text-white leading-snug mb-1.5">${course.title}</h4>
+                                    <p class="text-xs text-slate-400 mb-4">${course.instructor}</p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+                                    <button onclick="openCourseModal(${course.id})" class="text-xs font-semibold text-slate-300 hover:text-brass-300">
+                                        View Syllabus →
+                                    </button>
+                                    ${isEnrolled 
+                                        ? `<span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-check mr-1"></i>Enrolled</span>`
+                                        : `<button onclick="enrollInCourse(${course.id})" class="px-3 py-1.5 rounded-md bg-alabaster-50 hover:bg-brass-400 text-oxford-950 font-bold text-xs transition-colors">
+                                            Enroll ($${course.price})
+                                           </button>`
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function selectCareerRole(roleId) {
+            state.selectedRole = roleId;
+            renderCareerRecommender();
+        }
+
+        function enrollFullTrack(trackId) {
+            const track = CAREER_TRACKS.find(t => t.id === trackId);
+            if (!track) return;
+            let addedCount = 0;
+            track.courseIds.forEach(id => {
+                if (!state.enrolledCourses[id]) {
+                    state.enrolledCourses[id] = {
+                        courseId: id,
+                        completedModules: [0],
+                        enrolledDate: 'Nov 24, 2026'
+                    };
+                    addedCount++;
+                }
+            });
+            renderCourses();
+            renderCareerRecommender();
+            updateDashboardUI();
+            if (addedCount > 0) {
+                showToast(`Enrolled in ${addedCount} new courses for the ${track.role} Track!`, 'success');
+                toggleDashboardDrawer(true);
+            } else {
+                showToast(`You are already enrolled in all courses for the ${track.role} Track.`, 'gold');
+                toggleDashboardDrawer(true);
+            }
+        }
+
+        // 13. NON-INTRUSIVE TOAST NOTIFICATIONS
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'gold' ? 'bg-brass-500 text-oxford-950 border border-brass-400' : 'bg-oxford-900 text-alabaster-50 border border-slate-700';
+            const iconClass = type === 'gold' ? 'fa-award' : 'fa-circle-check text-emerald-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg shadow-2xl text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
